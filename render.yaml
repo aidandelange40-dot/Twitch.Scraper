@@ -1,0 +1,5 @@
+services:
+  - type: web
+    name: twitch-live-stream-api
+    runtime: docker
+    plan: free
