@@ -92,6 +92,8 @@ def get_tiktok_data(url: str) -> dict:
             "acodec": item.get("acodec"),
             "url": media_url,
             "headers": item.get("http_headers") or info.get("http_headers") or {},
+            # TikTok video formats may require the short-lived cookies captured during page extraction.
+            "cookies": item.get("cookies") or info.get("cookies"),
         })
     if not media and info.get("url"):
         media.append({"format_id": info.get("format_id"), "ext": info.get("ext"), "url": info["url"], "headers": info.get("http_headers") or {}})
